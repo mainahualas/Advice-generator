@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: hsl(218, 23%, 16%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: hsl(217, 19%, 24%);
+    border-radius: 15px;
+    padding: 48px 48px 72px;
+    max-width: 540px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.advice-number {
+    color: hsl(150, 100%, 66%);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 800;
+}
+
+.advice-text {
+    color: hsl(193, 38%, 86%);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.advice-text::before,
+.advice-text::after {
+    content: '"';
+}
+
+.divider {
+    margin: 24px 0 32px;
+    width: 100%;
+    height: 16px;
+    background-image: url('data:image/svg+xml;utf8,<svg width="444" height="16" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path fill="%23CEE3E9" d="M0 8h196v1H0zM248 8h196v1H248z"/><g transform="translate(212)" fill="%23CEE3E9"><rect width="6" height="16" rx="3"/><rect x="14" width="6" height="16" rx="3"/></g></g></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.dice-button {
+    position: absolute;
+    bottom: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    background: hsl(150, 100%, 66%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(82, 255, 168, 0.3);
+}
+
+.dice-button:hover {
+    background: hsl(150, 100%, 76%);
+    box-shadow: 0 0 40px rgba(82, 255, 168, 0.6);
+}
+
+.dice-button:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+.dice-button.loading {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+.dice-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.loading-text {
+    color: hsl(193, 38%, 86%);
+    font-size: 18px;
+}
+
+.error-text {
+    color: #ff6b6b;
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 40px 24px 64px;
+    }
+
+    .advice-text {
+        font-size: 24px;
+    }
+}
